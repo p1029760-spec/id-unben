@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant_xgamer - Gaming Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0d0f1a, #1a1f36);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: #141829;
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .top-brand {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #00f5d4;
+      text-shadow: 0 0 14px rgba(0, 245, 212, 0.45);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #2d3555;
+      background: #0b0e1a;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: #00f5d4;
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.15);
+    }
+
+    .file-box {
+      border: 1.5px dashed #3b4670;
+      background: #0b0e1a;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .file-box input[type="file"] {
+      width: 100%;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .preview-img {
+      display: none;
+      margin-top: 12px;
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 10px;
+      border: 1px solid #2d3555;
+      object-fit: cover;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pay-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pay-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pay-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #0b0e1a;
+      border: 1.5px solid #2d3555;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+    }
+
+    .pay-card input[type="radio"]:checked + .pay-box {
+      border-color: #00f5d4;
+      background: rgba(0, 245, 212, 0.12);
+      color: #00f5d4;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.2);
+    }
+
+    .qr-box {
+      margin-top: 14px;
+      background: #0b0e1a;
+      border: 1px solid #2d3555;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .qr-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #00f5d4;
+      margin-bottom: 10px;
+    }
+
+    .qr-image {
+      width: 210px;
+      height: 210px;
+      max-width: 100%;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px;
+      object-fit: contain;
+    }
+
+    .qr-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00f5d4, #00bbf9);
+      color: #090c16;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      text-align: center;
+      color: #00f5d4;
+      min-height: 20px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Brand Title -->
+    <div class="top-brand">Prashant_xgamer</div>
+
+    <form id="gamingForm">
+      <!-- 1. UID -->
+      <div class="field-group">
+        <label class="field-label" for="uidInput">UID</label>
+        <input
+          type="text"
+          id="uidInput"
+          class="text-input"
+          placeholder="Apni UID yahan type karein"
+          required
+        />
+      </div>
+
+      <!-- 2. Phone -->
+      <div class="field-group">
+        <label class="field-label" for="phoneInput">Phone</label>
+        <input
+          type="text"
+          id="phoneInput"
+          class="text-input"
+          placeholder="Apna phone number type karein"
+          required
+        />
+      </div>
+
+      <!-- 3. Gallery Photo Selection -->
+      <div class="field-group">
+        <label class="field-label" for="photoInput">Gallery se Photo Select Karein</label>
+        <div class="file-box">
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/*"
+          />
+          <img id="photoPreview" class="preview-img" alt="Selected Photo Preview" />
+        </div>
+      </div>
+
+      <!-- 4. Payment Method -->
+      <div class="field-group">
+        <span class="field-label">Payment Method</span>
+        <div class="payment-options">
+          <label class="pay-card">
+            <input type="radio" name="paymentMethod" value="PhonePe" required />
+            <span class="pay-box">1. PhonePe</span>
+          </label>
+
+          <label class="pay-card">
+            <input type="radio" name="paymentMethod" value="Paytm" />
+            <span class="pay-box">2. Paytm</span>
+          </label>
+        </div>
+
+        <!-- QR Code Box -->
+        <div class="qr-box" id="qrBox">
+          <div class="qr-title" id="qrTitle">Scan QR to Pay (PhonePe / Paytm)</div>
+          <img
+            src="qr-code.jpg"
+            alt="Payment QR Code"
+            class="qr-image"
+          />
+          <div class="qr-note">Payment karne ke baad screenshot upar gallery se select karein.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    const gamingForm = document.getElementById('gamingForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+    const qrTitle = document.getElementById('qrTitle');
+
+    // Payment option select karne par label update karne ke liye
+    paymentRadios.forEach((radio) => {
+      radio.addEventListener('change', function () {
+        qrTitle.textContent = `Scan QR to Pay via ${this.value}`;
+      });
+    });
+
+    // Gallery se photo select karne par preview dikhane ke liye
+    photoInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          photoPreview.src = e.target.result;
+          photoPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        photoPreview.src = '';
+        photoPreview.style.display = 'none';
+      }
+    });
+
+    // Form submit hone par details check karne ke liye
+    gamingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const uid = document.getElementById('uidInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked');
+      const photoName = photoInput.files[0] ? photoInput.files[0].name : 'Koi photo select nahi ki gayi';
+
+      if (!uid || !phone || !payment) {
+        statusMsg.textContent = 'Kripya sabhi zaroori fields bharein.';
+        return;
+      }
+
+      statusMsg.textContent = `Saved: UID=${uid} | Phone=${phone} | Payment=${payment.value} | Photo=${photoName}`;
+    });
+  </script>
+</body>
+</html>
